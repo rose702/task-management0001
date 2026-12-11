@@ -10,7 +10,7 @@ import {
   HelpCircle,
   Folder,
   Menu as MenuIcon, // Added for responsive menu
-  Briefcase, // New icon for "Tuesday.com"
+  Briefcase, // Brand icon
   X, // For closing mobile menu
   TrendingUp // Added for Analytics
 } from "lucide-react";
@@ -66,7 +66,7 @@ export default function Layout({ children, currentPageName }) {
                 <div className="w-8 h-8 bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] rounded-lg flex items-center justify-center">
                   <Briefcase className="w-5 h-5 text-white" />
                 </div>
-                <span className="font-bold text-[#323338] text-xl">Tuesday.com</span>
+                <span className="font-bold text-[#323338] text-xl">sham435</span>
               </Link>
 
               {/* Desktop Navigation Links */}
@@ -124,7 +124,7 @@ export default function Layout({ children, currentPageName }) {
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="rounded-full h-10 w-10 p-0">
                      <div className="w-8 h-8 bg-gradient-to-r from-[#0073EA] to-[#00C875] rounded-full flex items-center justify-center">
-                       <span className="text-white font-bold text-xs">U</span> {/* Placeholder for user initial */}
+                       <span className="text-white font-bold text-xs">M</span> {/* Placeholder for user initial */}
                      </div>
                   </Button>
                 </DropdownMenuTrigger>
@@ -202,7 +202,7 @@ export default function Layout({ children, currentPageName }) {
               <div className="flex items-center px-5">
                 <div className="flex-shrink-0">
                   <div className="w-10 h-10 bg-gradient-to-r from-[#0073EA] to-[#00C875] rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold text-sm">U</span>
+                    <span className="text-white font-bold text-sm">M</span>
                   </div>
                 </div>
                 <div className="ml-3">

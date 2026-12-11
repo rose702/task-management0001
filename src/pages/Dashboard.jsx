@@ -83,7 +83,7 @@ export default function Dashboard() {
                 </div>
                 <div>
                   <h1 className="text-2xl md:text-3xl font-bold text-[#323338] leading-tight">
-                    {getGreeting()}, {user?.full_name?.split(' ')[0] || 'there'}!
+                    {getGreeting()}, Mohamed Shiyam!
                   </h1>
                   <p className="text-[#676879] text-base mt-1">
                     Ready to make today productive? {pendingTasks > 0 && `You have ${pendingTasks} tasks waiting.`}
