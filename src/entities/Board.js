@@ -1,6 +1,6 @@
-// Generated-equivalent entity client (Base44 CLI normally generates this file
+// Generated-equivalent entity client (The platform CLI normally generates this file
 // from sham44/entities/Board.jsonc). Re-exports the SDK entity client so the
 // app builds standalone with plain Vite.
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 
-export const Board = base44.entities.Board;
+export const Board = api.entities.Board;

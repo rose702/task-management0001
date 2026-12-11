@@ -10,7 +10,7 @@ const { appId, serverUrl, token, functionsVersion } = appParams;
 const appBaseUrl = import.meta.env.VITE_BASE44_APP_BASE_URL || '';
 
 //Create a client with authentication required
-export const base44 = createClient({
+export const api = createClient({
   appId,
   serverUrl,
   token,

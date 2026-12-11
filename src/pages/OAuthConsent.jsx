@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 import { Button } from "@/components/ui/button";
 import { ShieldCheck, Loader2 } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
@@ -74,11 +74,11 @@ function ToolRow({ title, children }) {
 }
 
 // App-side OAuth consent page for the app's MCP server. The platform redirects
-// AI clients here (see base44/mcp/config.json `consent_path`) with an opaque
+// AI clients here (see api/mcp/config.json `consent_path`) with an opaque
 // `ctx` handle — the authorization request itself lives on the server. This page
 // gates on the app-user session, fetches the display info for that handle, shows
 // the categories of access being granted, and posts the approve/deny decision.
-// Do not change the `base44.mcp` calls or the `ctx` handle handling — styling
+// Do not change the `api.mcp` calls or the `ctx` handle handling — styling
 // and copy are safe to edit.
 export default function OAuthConsent() {
   const ctx = new URLSearchParams(window.location.search).get("ctx");
@@ -103,8 +103,8 @@ export default function OAuthConsent() {
         // route for the signed-out redirect below. The SDK sends the session
         // (cookie + bearer token), so the server can list the granted tools for
         // a signed-in user.
-        const data = await base44.mcp.getConsentInfo(ctx);
-        // Gate on the server's auth result, NOT base44.auth.isAuthenticated():
+        const data = await api.mcp.getConsentInfo(ctx);
+        // Gate on the server's auth result, NOT api.auth.isAuthenticated():
         // the SDK check runs the bearer path, so a cookie-only session (platform
         // login/SSO, or a private app with a stale localStorage token) would read
         // as signed-out and redirect — even though /consent-info just
@@ -147,7 +147,7 @@ export default function OAuthConsent() {
     setSubmitting(true);
     setError("");
     try {
-      const data = await base44.mcp.respondToConsent(ctx, action);
+      const data = await api.mcp.respondToConsent(ctx, action);
       window.location.href = data.redirect_url;
       if (!/^https?:/i.test(data.redirect_url)) {
         // Custom-scheme redirect (native AI clients, e.g. cursor://): browsers

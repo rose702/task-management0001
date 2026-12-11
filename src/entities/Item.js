@@ -1,4 +1,4 @@
 // Generated-equivalent entity client (see Board.js note).
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 
-export const Item = base44.entities.Item;
+export const Item = api.entities.Item;
