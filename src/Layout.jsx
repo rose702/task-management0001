@@ -41,6 +41,11 @@ const navigationItems = [
     url: createPageUrl("Analytics"),
     icon: TrendingUp,
   },
+  {
+    title: "Reminders",
+    url: createPageUrl("DeadlineReminders"),
+    icon: Bell,
+  },
 ];
 
 const userNavigation = [

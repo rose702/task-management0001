@@ -1,0 +1,28 @@
+{
+  "name": "NotificationSettings",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email address to send reminders to"
+    },
+    "days_before": {
+      "type": "number",
+      "default": 2,
+      "description": "How many days before due date to send reminder"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether notifications are enabled"
+    },
+    "notify_overdue": {
+      "type": "boolean",
+      "default": true,
+      "description": "Also notify for overdue tasks"
+    }
+  },
+  "required": [
+    "user_email"
+  ]
+}

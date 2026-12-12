@@ -12,6 +12,7 @@ A task-management board app (Boards → Groups → Items, with table / kanban / 
 - **Groups** per board with global + per-group custom columns (text, status, date, people, number, budget, priority, checkbox, dropdown)
 - **Items** with dynamic column `data`, priority, color, and ordering
 - Analytics, automations, and calendar views (template panels)
+- **Deadline reminders**: upcoming-deadline alerts on the dashboard and a Reminders page (per-user notification settings, email via platform integrations)
 - Row-level security: owners manage their boards; shared boards are readable by other users (see `sham44/entities/*.jsonc`)
 
 ## Tech stack
@@ -31,9 +32,10 @@ sham44/
   entities/
     Board.jsonc           # Board schema (columns, groups, RLS)
     Item.jsonc            # Item schema (board_id, data, priority, RLS)
+    NotificationSettings.jsonc # reminder preferences (email, days_before, enabled)
 src/
   main.jsx, App.jsx       # entry + auth-gated routing
-  pages/                  # Home, Dashboard, Boards, Board, Analytics, OAuthConsent
+  pages/                  # Home, Dashboard, Boards, Board, Analytics, DeadlineReminders, OAuthConsent
   components/             # board UI, cells, dashboard, shared; components/ui = shadcn kit
   entities/               # generated-equivalent clients: Board.js, Item.js, User.js
   api/                    # client.js (SDK client), entities.js, integrations.js

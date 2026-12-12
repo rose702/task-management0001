@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 
+import DeadlineAlert from "../components/dashboard/DeadlineAlert";
 import StatsOverview from "../components/dashboard/StatsOverview";
 import RecentBoards from "../components/dashboard/RecentBoards";
 import ActivityFeed from "../components/dashboard/ActivityFeed";
@@ -124,6 +125,9 @@ export default function Dashboard() {
             <div className="absolute bottom-0 left-0 w-20 h-20 bg-gradient-to-tr from-blue-500/5 to-transparent rounded-full translate-y-10 -translate-x-10"></div>
           </div>
         </motion.div>
+
+        {/* Deadline Alert Banner */}
+        <DeadlineAlert />
 
         {/* Stats Overview */}
         <StatsOverview 
